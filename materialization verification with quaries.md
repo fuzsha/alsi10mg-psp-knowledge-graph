@@ -926,8 +926,7 @@ None. The result is grouped by origin and source so that it stays readable.
 
 **Answers**
 
-240 calculated settings (LED, VED, MED, PV), 772 feature-table measured values, and the grain and cell summary values (1,920 values, counted once under each of their two sources, so 960 per source in the table).
-
+240 calculated settings (LED, VED, MED, PV), 772 feature-table measured values, and the grain and cell summary values 
 | origin | source | valuesWithoutRaw |
 |---|---|---|
 | Calculated | FeatureTable | 240 |
