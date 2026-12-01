@@ -1,0 +1,537 @@
+@prefix : <https://fuzsha.github.io/alsi10mg-psp-kg#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix opla-sd: <http://ontologydesignpatterns.org/opla-sd#> .
+@base <https://fuzsha.github.io/alsi10mg-psp-kg#> .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg> rdf:type owl:Ontology ;
+                                            rdfs:comment "Combines the Provenance, Data Transformation, SOSA Observation, Quantity, Aggregation and Explicit Typing patterns." ;
+                                            rdfs:label "AlSi10Mg process-structure-property knowledge graph (combined patterns)" .
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+###  http://ontologydesignpatterns.org/opla-sd#entityPosition
+opla-sd:entityPosition rdf:type owl:AnnotationProperty .
+
+
+###  http://ontologydesignpatterns.org/opla-sd#entityPositionX
+opla-sd:entityPositionX rdf:type owl:AnnotationProperty .
+
+
+###  http://ontologydesignpatterns.org/opla-sd#entityPositionY
+opla-sd:entityPositionY rdf:type owl:AnnotationProperty .
+
+
+###  http://www.w3.org/2004/02/skos/core#closeMatch
+skos:closeMatch rdf:type owl:AnnotationProperty .
+
+
+###  https://fuzsha.github.io/alsi10mg-psp-kg#isControlledVocabulary
+:isControlledVocabulary rdf:type owl:AnnotationProperty ;
+                        rdfs:label "isControlledVocabulary" .
+
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  https://fuzsha.github.io/alsi10mg-psp-kg#builtFrom
+:builtFrom rdf:type owl:ObjectProperty ;
+           rdfs:domain :ReportedValue ;
+           rdfs:range :RawData ;
+           rdfs:comment "ReportedValue -> RawData. The raw readings behind the value." ;
+           rdfs:label "builtFrom" .
+
+
+###  https://fuzsha.github.io/alsi10mg-psp-kg#calculatedBy
+:calculatedBy rdf:type owl:ObjectProperty ;
+              rdfs:domain :ReportedValue ;
+              rdfs:range :Calculation ;
+              rdfs:comment "ReportedValue -> Calculation. The calculation that works out the value." ;
+              rdfs:label "calculatedBy" .
+
+
+###  https://fuzsha.github.io/alsi10mg-psp-kg#hasClass
+:hasClass rdf:type owl:ObjectProperty ;
+          rdfs:domain :Sample ;
+          rdfs:range :PorosityClass ;
+          rdfs:comment "Sample -> PorosityClass. The sample is dense or porous." ;
+          rdfs:label "hasClass" .
+
+
+###  https://fuzsha.github.io/alsi10mg-psp-kg#hasInput
+:hasInput rdf:type owl:ObjectProperty ;
+          rdfs:domain :Calculation ;
+          rdfs:range :MeasurementDescriptor ;
+          rdfs:comment "Calculation -> MeasurementDescriptor. A label the calculation uses." ;
+          rdfs:label "hasInput" .
+
+
+###  https://fuzsha.github.io/alsi10mg-psp-kg#hasMeasurementDescriptor
+:hasMeasurementDescriptor rdf:type owl:ObjectProperty ;
+                          rdfs:domain :ReportedValue ;
+                          rdfs:range :MeasurementDescriptor ;
+                          rdfs:comment "ReportedValue -> MeasurementDescriptor. The kind of number the value is." ;
+                          rdfs:label "hasMeasurementDescriptor" .
+
+
+###  https://fuzsha.github.io/alsi10mg-psp-kg#hasObservation
+:hasObservation rdf:type owl:ObjectProperty ;
+                rdfs:domain :Sample ;
+                rdfs:range :Observation ;
+                rdfs:comment "Sample -> Observation. The sample was measured in this observation." ;
+                rdfs:label "hasObservation" .
+
+
+###  https://fuzsha.github.io/alsi10mg-psp-kg#hasOrigin
+:hasOrigin rdf:type owl:ObjectProperty ;
+           rdfs:domain :MeasurementDescriptor ;
+           rdfs:range :ValueOrigin ;
+           rdfs:comment "MeasurementDescriptor -> ValueOrigin. Whether this kind of number is set, measured or calculated." ;
+           rdfs:label "hasOrigin" .
+
+
+###  https://fuzsha.github.io/alsi10mg-psp-kg#hasParameterInput
+:hasParameterInput rdf:type owl:ObjectProperty ;
+                   rdfs:domain :Calculation ;
+                   rdfs:range :ProcessParameter ;
+                   rdfs:comment "Calculation -> ProcessParameter. A printing setting the calculation uses." ;
+                   rdfs:label "hasParameterInput" .
+
+
+###  https://fuzsha.github.io/alsi10mg-psp-kg#hasParameterMeasurementDescriptor
+:hasParameterMeasurementDescriptor rdf:type owl:ObjectProperty ;
+                                   rdfs:domain :ProcessParameter ;
+                                   rdfs:range :MeasurementDescriptor ;
+                                   rdfs:comment "ProcessParameter -> MeasurementDescriptor. The kind of number the setting is." ;
+                                   rdfs:label "hasParameterMeasurementDescriptor" .
+
+
+###  https://fuzsha.github.io/alsi10mg-psp-kg#hasProcessParameter
+:hasProcessParameter rdf:type owl:ObjectProperty ;
+                     rdfs:domain :Sample ;
+                     rdfs:range :ProcessParameter ;
+                     rdfs:comment "Sample -> ProcessParameter. The sample was printed with this setting." ;
+                     rdfs:label "hasProcessParameter" .
+
+
+###  https://fuzsha.github.io/alsi10mg-psp-kg#hasQuantityKind
+:hasQuantityKind rdf:type owl:ObjectProperty ;
+                 rdfs:domain :MeasurementDescriptor ;
+                 rdfs:range :QuantityKind ;
+                 rdfs:comment "MeasurementDescriptor -> QuantityKind. The kind of quantity this label measures." ;
+                 rdfs:label "hasQuantityKind" .
+
+
+###  https://fuzsha.github.io/alsi10mg-psp-kg#hasRawInput
+:hasRawInput rdf:type owl:ObjectProperty ;
+             rdfs:domain :Calculation ;
+             rdfs:range :RawData ;
+             rdfs:comment "Calculation -> RawData. A raw reading the calculation uses." ;
+             rdfs:label "hasRawInput" .
+
+
+###  https://fuzsha.github.io/alsi10mg-psp-kg#hasRawMeasurementDescriptor
+:hasRawMeasurementDescriptor rdf:type owl:ObjectProperty ;
+                             rdfs:domain :RawData ;
+                             rdfs:range :MeasurementDescriptor ;
+                             rdfs:comment "RawData -> MeasurementDescriptor. The kind of number the raw reading is." ;
+                             rdfs:label "hasRawMeasurementDescriptor" .
+
+
+###  https://fuzsha.github.io/alsi10mg-psp-kg#hasResult
+:hasResult rdf:type owl:ObjectProperty ;
+           rdfs:domain :Observation ;
+           rdfs:range :ReportedValue ;
+           rdfs:comment "Observation -> ReportedValue. The number the observation gave." ;
+           rdfs:label "hasResult" .
+
+
+###  https://fuzsha.github.io/alsi10mg-psp-kg#hasSource
+:hasSource rdf:type owl:ObjectProperty ;
+           rdfs:domain :ReportedValue ;
+           rdfs:range :Source ;
+           rdfs:comment "ReportedValue -> Source. Where the value comes from." ;
+           rdfs:label "hasSource" .
+
+
+###  https://fuzsha.github.io/alsi10mg-psp-kg#hasUnit
+:hasUnit rdf:type owl:ObjectProperty ;
+         rdfs:domain :QuantityValue ;
+         rdfs:range :Unit ;
+         rdfs:comment "QuantityValue -> Unit. The unit of this value." ;
+         rdfs:label "hasUnit" .
+
+
+###  https://fuzsha.github.io/alsi10mg-psp-kg#hasValue
+:hasValue rdf:type owl:ObjectProperty ;
+          rdfs:domain :Sample ;
+          rdfs:range :ReportedValue ;
+          rdfs:comment "Sample -> ReportedValue. The sample has this value." ;
+          rdfs:label "hasValue" .
+
+
+###  https://fuzsha.github.io/alsi10mg-psp-kg#measuredWith
+:measuredWith rdf:type owl:ObjectProperty ;
+              rdfs:domain :ReportedValue ;
+              rdfs:range :TestMethod ;
+              rdfs:comment "ReportedValue -> TestMethod. The method used to get the value." ;
+              rdfs:label "measuredWith" .
+
+
+###  https://fuzsha.github.io/alsi10mg-psp-kg#memberOf
+:memberOf rdf:type owl:ObjectProperty ;
+          rdfs:domain :Sample ;
+          rdfs:range :Group ;
+          rdfs:comment "Sample -> Group. The sample is in this group." ;
+          rdfs:label "memberOf" .
+
+
+###  https://fuzsha.github.io/alsi10mg-psp-kg#observedProperty
+:observedProperty rdf:type owl:ObjectProperty ;
+                  rdfs:domain :Observation ;
+                  rdfs:range :QuantityKind ;
+                  rdfs:comment "Observation -> QuantityKind. The property (kind of quantity) that was observed." ;
+                  rdfs:label "observedProperty" .
+
+
+###  https://fuzsha.github.io/alsi10mg-psp-kg#observedWith
+:observedWith rdf:type owl:ObjectProperty ;
+              rdfs:domain :Observation ;
+              rdfs:range :TestMethod ;
+              rdfs:comment "Observation -> TestMethod. The method used." ;
+              rdfs:label "observedWith" .
+
+
+###  https://fuzsha.github.io/alsi10mg-psp-kg#recordedIn
+:recordedIn rdf:type owl:ObjectProperty ;
+            rdfs:domain :RawData ;
+            rdfs:range :Source ;
+            rdfs:comment "RawData -> Source. The file or paper section the raw reading is in." ;
+            rdfs:label "recordedIn" .
+
+
+###  https://fuzsha.github.io/alsi10mg-psp-kg#testedWith
+:testedWith rdf:type owl:ObjectProperty ;
+            rdfs:domain :Sample ;
+            rdfs:range :TestMethod ;
+            owl:propertyChainAxiom ( :hasObservation
+                                     :observedWith
+                                   ) ;
+            rdfs:comment "Sample -> TestMethod. The method used on the sample." ;
+            rdfs:label "testedWith" .
+
+
+###  https://fuzsha.github.io/alsi10mg-psp-kg#usesAlgorithm
+:usesAlgorithm rdf:type owl:ObjectProperty ;
+               rdfs:domain :Calculation ;
+               rdfs:range :Algorithm ;
+               rdfs:comment "Calculation -> Algorithm. The formula or method the calculation follows." ;
+               rdfs:label "usesAlgorithm" .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  https://fuzsha.github.io/alsi10mg-psp-kg#hasNumericValue
+:hasNumericValue rdf:type owl:DatatypeProperty ;
+                 rdfs:domain :QuantityValue ;
+                 rdfs:range xsd:double ;
+                 rdfs:comment "QuantityValue -> xsd:double. The number of the value." ;
+                 rdfs:label "hasNumericValue" .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  https://fuzsha.github.io/alsi10mg-psp-kg#Algorithm
+:Algorithm rdf:type owl:Class ;
+           opla-sd:entityPosition [ opla-sd:entityPositionX "454.0"^^xsd:double ;
+                                    opla-sd:entityPositionY "17.0"^^xsd:double ;
+                                    rdfs:comment "This is an entity positioning annotation generated by CoModIDE (https://comodide.com/). Removing this annotation will break rendering the CoModIDE schema diagram view."@en
+                                  ] ;
+           rdfs:comment "The formula or method used, such as VED = P / (v*h*t) or the average of 10 readings." ;
+           rdfs:label "Algorithm" .
+
+
+###  https://fuzsha.github.io/alsi10mg-psp-kg#Calculation
+:Calculation rdf:type owl:Class ;
+             rdfs:subClassOf [ rdf:type owl:Restriction ;
+                               owl:onProperty :usesAlgorithm ;
+                               owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                               owl:onClass :Algorithm
+                             ] ;
+             opla-sd:entityPosition [ opla-sd:entityPositionX "218.0"^^xsd:double ;
+                                      opla-sd:entityPositionY "235.0"^^xsd:double ;
+                                      rdfs:comment "This is an entity positioning annotation generated by CoModIDE (https://comodide.com/). Removing this annotation will break rendering the CoModIDE schema diagram view."@en
+                                    ] ;
+             rdfs:comment "A step that works out a value from inputs." ;
+             rdfs:label "Calculation" .
+
+
+###  https://fuzsha.github.io/alsi10mg-psp-kg#Group
+:Group rdf:type owl:Class ;
+       opla-sd:entityPosition [ opla-sd:entityPositionX "218.0"^^xsd:double ;
+                                opla-sd:entityPositionY "323.0"^^xsd:double ;
+                                rdfs:comment "This is an entity positioning annotation generated by CoModIDE (https://comodide.com/). Removing this annotation will break rendering the CoModIDE schema diagram view."@en
+                              ] ;
+       rdfs:comment "A set of samples with the same hatch spacing: small (samples 1 to 32) or large (33 to 60). A controlled vocabulary." ;
+       rdfs:label "Group" ;
+       :isControlledVocabulary "true"^^xsd:boolean .
+
+
+###  https://fuzsha.github.io/alsi10mg-psp-kg#MeasurementDescriptor
+:MeasurementDescriptor rdf:type owl:Class ;
+                       rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                         owl:onProperty :hasOrigin ;
+                                         owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                         owl:onClass :ValueOrigin
+                                       ] ,
+                                       [ rdf:type owl:Restriction ;
+                                         owl:onProperty :hasQuantityKind ;
+                                         owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                         owl:onClass :QuantityKind
+                                       ] ;
+                       opla-sd:entityPosition [ opla-sd:entityPositionX "920.0"^^xsd:double ;
+                                                opla-sd:entityPositionY "315.0"^^xsd:double ;
+                                                rdfs:comment "This is an entity positioning annotation generated by CoModIDE (https://comodide.com/). Removing this annotation will break rendering the CoModIDE schema diagram view."@en
+                                              ] ;
+                       rdfs:comment "The named field in the dataset, such as Laser power or Vickers hardness. It only names the field; its quantity kind and origin are kept separately." ;
+                       rdfs:label "MeasurementDescriptor" .
+
+
+###  https://fuzsha.github.io/alsi10mg-psp-kg#Observation
+:Observation rdf:type owl:Class ;
+             rdfs:subClassOf [ rdf:type owl:Restriction ;
+                               owl:onProperty :hasResult ;
+                               owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                               owl:onClass :ReportedValue
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :observedProperty ;
+                               owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                               owl:onClass :QuantityKind
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :observedWith ;
+                               owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                               owl:onClass :TestMethod
+                             ] ;
+             opla-sd:entityPosition [ opla-sd:entityPositionX "218.0"^^xsd:double ;
+                                      opla-sd:entityPositionY "643.0"^^xsd:double ;
+                                      rdfs:comment "This is an entity positioning annotation generated by CoModIDE (https://comodide.com/). Removing this annotation will break rendering the CoModIDE schema diagram view."@en
+                                    ] ;
+             rdfs:comment "One act of measuring a quantity of a sample with a test method." ;
+             rdfs:label "Observation" ;
+             skos:closeMatch <http://www.w3.org/ns/sosa/Observation> .
+
+
+###  https://fuzsha.github.io/alsi10mg-psp-kg#PorosityClass
+:PorosityClass rdf:type owl:Class ;
+               opla-sd:entityPosition [ opla-sd:entityPositionX "218.0"^^xsd:double ;
+                                        opla-sd:entityPositionY "483.0"^^xsd:double ;
+                                        rdfs:comment "This is an entity positioning annotation generated by CoModIDE (https://comodide.com/). Removing this annotation will break rendering the CoModIDE schema diagram view."@en
+                                      ] ;
+               rdfs:comment "Dense (XCT porosity under 0.5%) or porous (over 0.5%)." ;
+               rdfs:label "PorosityClass" ;
+               :isControlledVocabulary "true"^^xsd:boolean .
+
+
+###  https://fuzsha.github.io/alsi10mg-psp-kg#ProcessParameter
+:ProcessParameter rdf:type owl:Class ;
+                  rdfs:subClassOf :QuantityValue ,
+                                  [ rdf:type owl:Restriction ;
+                                    owl:onProperty :hasParameterMeasurementDescriptor ;
+                                    owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                    owl:onClass :MeasurementDescriptor
+                                  ] ;
+                  opla-sd:entityPosition [ opla-sd:entityPositionX "588.0"^^xsd:double ;
+                                           opla-sd:entityPositionY "231.0"^^xsd:double ;
+                                           rdfs:comment "This is an entity positioning annotation generated by CoModIDE (https://comodide.com/). Removing this annotation will break rendering the CoModIDE schema diagram view."@en
+                                         ] ;
+                  rdfs:comment "A printing setting that the researchers chose and typed in before printing, such as laser power. Not measured and not calculated (its label has the origin Set)." ;
+                  rdfs:label "ProcessParameter" .
+
+
+###  https://fuzsha.github.io/alsi10mg-psp-kg#QuantityKind
+:QuantityKind rdf:type owl:Class ;
+              opla-sd:entityPosition [ opla-sd:entityPositionX "1151.0"^^xsd:double ;
+                                       opla-sd:entityPositionY "609.0"^^xsd:double ;
+                                       rdfs:comment "This is an entity positioning annotation generated by CoModIDE (https://comodide.com/). Removing this annotation will break rendering the CoModIDE schema diagram view."@en
+                                     ] ;
+              rdfs:comment "The kind of quantity that is measured, such as density or porosity, whichever test measures it. Aligned to QUDT QuantityKind." ;
+              rdfs:label "QuantityKind" ;
+              skos:closeMatch <http://qudt.org/schema/qudt/QuantityKind> ,
+                              <http://www.w3.org/ns/sosa/ObservableProperty> ;
+              :isControlledVocabulary "true"^^xsd:boolean .
+
+
+###  https://fuzsha.github.io/alsi10mg-psp-kg#QuantityValue
+:QuantityValue rdf:type owl:Class ;
+               rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                 owl:onProperty :hasUnit ;
+                                 owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                 owl:onClass :Unit
+                               ] ,
+                               [ rdf:type owl:Restriction ;
+                                 owl:onProperty :hasNumericValue ;
+                                 owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                 owl:onDataRange xsd:double
+                               ] ;
+               opla-sd:entityPosition [ opla-sd:entityPositionX "920.0"^^xsd:double ;
+                                        opla-sd:entityPositionY "416.0"^^xsd:double ;
+                                        rdfs:comment "This is an entity positioning annotation generated by CoModIDE (https://comodide.com/). Removing this annotation will break rendering the CoModIDE schema diagram view."@en
+                                      ] ;
+               rdfs:comment "A number with its unit, as in QUDT. ReportedValue, ProcessParameter and RawData are kinds of QuantityValue." ;
+               rdfs:label "QuantityValue" ;
+               skos:closeMatch <http://qudt.org/schema/qudt/QuantityValue> .
+
+
+###  https://fuzsha.github.io/alsi10mg-psp-kg#RawData
+:RawData rdf:type owl:Class ;
+         rdfs:subClassOf :QuantityValue ,
+                         [ rdf:type owl:Restriction ;
+                           owl:onProperty :hasRawMeasurementDescriptor ;
+                           owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                           owl:onClass :MeasurementDescriptor
+                         ] ,
+                         [ rdf:type owl:Restriction ;
+                           owl:onProperty :recordedIn ;
+                           owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                           owl:onClass :Source
+                         ] ;
+         opla-sd:entityPosition [ opla-sd:entityPositionX "714.0"^^xsd:double ;
+                                  opla-sd:entityPositionY "424.0"^^xsd:double ;
+                                  rdfs:comment "This is an entity positioning annotation generated by CoModIDE (https://comodide.com/). Removing this annotation will break rendering the CoModIDE schema diagram view."@en
+                                ] ;
+         rdfs:comment "A raw reading behind a reported value." ;
+         rdfs:label "RawData" .
+
+
+###  https://fuzsha.github.io/alsi10mg-psp-kg#ReportedValue
+:ReportedValue rdf:type owl:Class ;
+               rdfs:subClassOf :QuantityValue ,
+                               [ rdf:type owl:Restriction ;
+                                 owl:onProperty :hasSource ;
+                                 owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                 owl:onClass :Source
+                               ] ,
+                               [ rdf:type owl:Restriction ;
+                                 owl:onProperty :hasMeasurementDescriptor ;
+                                 owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                 owl:onClass :MeasurementDescriptor
+                               ] ,
+                               [ rdf:type owl:Restriction ;
+                                 owl:onProperty :calculatedBy ;
+                                 owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                 owl:onClass :Calculation
+                               ] ,
+                               [ rdf:type owl:Restriction ;
+                                 owl:onProperty :measuredWith ;
+                                 owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                 owl:onClass :TestMethod
+                               ] ;
+               opla-sd:entityPosition [ opla-sd:entityPositionX "454.0"^^xsd:double ;
+                                        opla-sd:entityPositionY "496.0"^^xsd:double ;
+                                        rdfs:comment "This is an entity positioning annotation generated by CoModIDE (https://comodide.com/). Removing this annotation will break rendering the CoModIDE schema diagram view."@en
+                                      ] ;
+               rdfs:comment "A number that came out of a measurement or a calculation for one sample (its label has the origin Measured or Calculated)." ;
+               rdfs:label "ReportedValue" ;
+               skos:closeMatch <http://www.w3.org/ns/sosa/Result> .
+
+
+###  https://fuzsha.github.io/alsi10mg-psp-kg#Sample
+:Sample rdf:type owl:Class ;
+        rdfs:subClassOf [ rdf:type owl:Restriction ;
+                          owl:onProperty :testedWith ;
+                          owl:someValuesFrom :TestMethod
+                        ] ,
+                        [ rdf:type owl:Restriction ;
+                          owl:onProperty :hasObservation ;
+                          owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                          owl:onClass :Observation
+                        ] ,
+                        [ rdf:type owl:Restriction ;
+                          owl:onProperty :hasProcessParameter ;
+                          owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                          owl:onClass :ProcessParameter
+                        ] ,
+                        [ rdf:type owl:Restriction ;
+                          owl:onProperty :hasValue ;
+                          owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                          owl:onClass :ReportedValue
+                        ] ,
+                        [ rdf:type owl:Restriction ;
+                          owl:onProperty :memberOf ;
+                          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                          owl:onClass :Group
+                        ] ,
+                        [ rdf:type owl:Restriction ;
+                          owl:onProperty :hasClass ;
+                          owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                          owl:onClass :PorosityClass
+                        ] ;
+        opla-sd:entityPosition [ opla-sd:entityPositionX "17.0"^^xsd:double ;
+                                 opla-sd:entityPositionY "512.0"^^xsd:double ;
+                                 rdfs:comment "This is an entity positioning annotation generated by CoModIDE (https://comodide.com/). Removing this annotation will break rendering the CoModIDE schema diagram view."@en
+                               ] ;
+        rdfs:comment "A printed sample." ;
+        rdfs:label "Sample" ;
+        skos:closeMatch <http://www.w3.org/ns/sosa/FeatureOfInterest> .
+
+
+###  https://fuzsha.github.io/alsi10mg-psp-kg#Source
+:Source rdf:type owl:Class ;
+        opla-sd:entityPosition [ opla-sd:entityPositionX "920.0"^^xsd:double ;
+                                 opla-sd:entityPositionY "525.0"^^xsd:double ;
+                                 rdfs:comment "This is an entity positioning annotation generated by CoModIDE (https://comodide.com/). Removing this annotation will break rendering the CoModIDE schema diagram view."@en
+                               ] ;
+        rdfs:comment "The kind of place a fact comes from: a dataset file, a section of the paper, or worked out. A controlled vocabulary." ;
+        rdfs:label "Source" ;
+        :isControlledVocabulary "true"^^xsd:boolean .
+
+
+###  https://fuzsha.github.io/alsi10mg-psp-kg#TestMethod
+:TestMethod rdf:type owl:Class ;
+            opla-sd:entityPosition [ opla-sd:entityPositionX "714.0"^^xsd:double ;
+                                     opla-sd:entityPositionY "748.0"^^xsd:double ;
+                                     rdfs:comment "This is an entity positioning annotation generated by CoModIDE (https://comodide.com/). Removing this annotation will break rendering the CoModIDE schema diagram view."@en
+                                   ] ;
+            rdfs:comment "A way of measuring, such as X-ray CT, Vickers hardness, Archimedes weighing or a tensile test. A controlled vocabulary." ;
+            rdfs:label "TestMethod" ;
+            skos:closeMatch <http://www.w3.org/ns/sosa/Procedure> ;
+            :isControlledVocabulary "true"^^xsd:boolean .
+
+
+###  https://fuzsha.github.io/alsi10mg-psp-kg#Unit
+:Unit rdf:type owl:Class ;
+      opla-sd:entityPosition [ opla-sd:entityPositionX "1151.0"^^xsd:double ;
+                               opla-sd:entityPositionY "416.0"^^xsd:double ;
+                               rdfs:comment "This is an entity positioning annotation generated by CoModIDE (https://comodide.com/). Removing this annotation will break rendering the CoModIDE schema diagram view."@en
+                             ] ;
+      rdfs:comment "The unit of a value, such as W, mm/s or mm. Aligned to QUDT Unit." ;
+      rdfs:label "Unit" ;
+      skos:closeMatch <http://qudt.org/schema/qudt/Unit> ;
+      :isControlledVocabulary "true"^^xsd:boolean .
+
+
+###  https://fuzsha.github.io/alsi10mg-psp-kg#ValueOrigin
+:ValueOrigin rdf:type owl:Class ;
+             opla-sd:entityPosition [ opla-sd:entityPositionX "1151.0"^^xsd:double ;
+                                      opla-sd:entityPositionY "311.0"^^xsd:double ;
+                                      rdfs:comment "This is an entity positioning annotation generated by CoModIDE (https://comodide.com/). Removing this annotation will break rendering the CoModIDE schema diagram view."@en
+                                    ] ;
+             rdfs:comment "How the numbers of a label were obtained: set (typed in by the researchers), measured (from a test) or calculated (from other numbers)." ;
+             rdfs:label "ValueOrigin" ;
+             :isControlledVocabulary "true"^^xsd:boolean .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi
