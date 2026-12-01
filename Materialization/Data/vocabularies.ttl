@@ -1,0 +1,261 @@
+@prefix : <https://fuzsha.github.io/alsi10mg-psp-kg#> .
+@prefix qk: <http://qudt.org/vocab/quantitykind/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/algorithm/Average> a :Algorithm ;
+    rdfs:label "Arithmetic mean" ;
+    rdfs:comment "mean = sum of the readings / number of readings" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/algorithm/LED> a :Algorithm ;
+    rdfs:label "Linear energy density" ;
+    rdfs:comment "LED = P / v" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/algorithm/MED> a :Algorithm ;
+    rdfs:label "MED as named in the dataset" ;
+    rdfs:comment "MED = P / sqrt(v)" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/algorithm/PV> a :Algorithm ;
+    rdfs:label "Power times speed" ;
+    rdfs:comment "PV = P * v / 1000 (W*m/s, v in mm/s)" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/algorithm/VED> a :Algorithm ;
+    rdfs:label "Volumetric energy density" ;
+    rdfs:comment "VED = P / (v * h * t)" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/group/Large> a :Group ;
+    rdfs:label "Large" ;
+    rdfs:comment "Large hatch spacing group (sets 33 to 60)" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/group/Small> a :Group ;
+    rdfs:label "Small" ;
+    rdfs:comment "Small hatch spacing group (sets 1 to 32)" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/origin/Calculated> a :ValueOrigin ;
+    rdfs:label "Calculated" ;
+    rdfs:comment "worked out from other numbers" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/origin/Measured> a :ValueOrigin ;
+    rdfs:label "Measured" ;
+    rdfs:comment "obtained from a test" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/origin/Set> a :ValueOrigin ;
+    rdfs:label "Set" ;
+    rdfs:comment "typed in by the researchers before printing" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/porosity-class/Dense> a :PorosityClass ;
+    rdfs:label "Dense" ;
+    rdfs:comment "Dense: XCT porosity under 0.5 %" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/porosity-class/Porous> a :PorosityClass ;
+    rdfs:label "Porous" ;
+    rdfs:comment "Porous: XCT porosity over 0.5 %" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/quantity-kind/Area> a :QuantityKind ;
+    rdfs:label "Area" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/quantity-kind/AspectRatio> a :QuantityKind ;
+    rdfs:label "Aspect ratio" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/quantity-kind/CellDiameter> a :QuantityKind ;
+    rdfs:label "Cell equivalent diameter" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/quantity-kind/Circularity> a :QuantityKind ;
+    rdfs:label "Circularity" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/quantity-kind/Eccentricity> a :QuantityKind ;
+    rdfs:label "Eccentricity" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/quantity-kind/Elongation> a :QuantityKind ;
+    rdfs:label "Elongation to fracture" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/quantity-kind/EquivalentGrainDiameter> a :QuantityKind ;
+    rdfs:label "Equivalent grain diameter" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/quantity-kind/Hardness> a :QuantityKind ;
+    rdfs:label "Hardness" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/quantity-kind/HatchSpacing> a :QuantityKind ;
+    rdfs:label "Hatch spacing" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/quantity-kind/LayerThickness> a :QuantityKind ;
+    rdfs:label "Layer thickness" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/quantity-kind/LinearEnergyDensity> a :QuantityKind ;
+    rdfs:label "Linear energy density" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/quantity-kind/MED> a :QuantityKind ;
+    rdfs:label "MED (P/sqrt(v))" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/quantity-kind/MajorAxisLength> a :QuantityKind ;
+    rdfs:label "Major axis length" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/quantity-kind/Mass> a :QuantityKind ;
+    rdfs:label "Mass" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/quantity-kind/MaxFeret> a :QuantityKind ;
+    rdfs:label "Maximum Feret diameter" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/quantity-kind/MinFeret> a :QuantityKind ;
+    rdfs:label "Minimum Feret diameter" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/quantity-kind/MinorAxisLength> a :QuantityKind ;
+    rdfs:label "Minor axis length" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/quantity-kind/Perimeter> a :QuantityKind ;
+    rdfs:label "Perimeter" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/quantity-kind/PoreEquivalentDiameter> a :QuantityKind ;
+    rdfs:label "Pore equivalent diameter" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/quantity-kind/PoreSphericity> a :QuantityKind ;
+    rdfs:label "Pore sphericity" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/quantity-kind/Porosity> a :QuantityKind ;
+    rdfs:label "Porosity" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/quantity-kind/Power> a :QuantityKind ;
+    rdfs:label "Power" ;
+    skos:closeMatch qk:Power .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/quantity-kind/PowerSpeedProduct> a :QuantityKind ;
+    rdfs:label "Power-speed product" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/quantity-kind/ScanSpeed> a :QuantityKind ;
+    rdfs:label "Scan speed" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/quantity-kind/Size> a :QuantityKind ;
+    rdfs:label "Size" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/quantity-kind/SurfaceRoughness> a :QuantityKind ;
+    rdfs:label "Surface roughness" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/quantity-kind/Thickness> a :QuantityKind ;
+    rdfs:label "Thickness" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/quantity-kind/UltimateTensileStrength> a :QuantityKind ;
+    rdfs:label "Ultimate tensile strength" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/quantity-kind/VolumetricEnergyDensity> a :QuantityKind ;
+    rdfs:label "Volumetric energy density" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/quantity-kind/Width> a :QuantityKind ;
+    rdfs:label "Width" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/quantity-kind/YieldStrength> a :QuantityKind ;
+    rdfs:label "Yield strength" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/quantity-kind/YoungsModulus> a :QuantityKind ;
+    rdfs:label "Young's modulus" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/source/ArchimedesTable> a :Source ;
+    rdfs:label "Dataset file _FR__Archimedes_porosity_table.xlsx" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/source/CellRaw> a :Source ;
+    rdfs:label "Dataset folder AlSi10Mg cell/raw data (one CSV per metric and set; not loaded reading by reading)" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/source/CellSummary> a :Source ;
+    rdfs:label "Dataset file [FR] Cell morphology.xlsx (mean, standard deviation, median per set)" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/source/Derived> a :Source ;
+    rdfs:label "Worked out by the ingestion script from raw readings" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/source/FeatureTable> a :Source ;
+    rdfs:label "Dataset file AlSi10Mg_PSP_feature_table.xlsx (Luo et al. 2023, Zenodo 10008435)" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/source/GeometryTable> a :Source ;
+    rdfs:label "Dataset file _FR__Sample_geometry_table.xlsx" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/source/GrainRaw> a :Source ;
+    rdfs:label "Dataset folder AlSi10Mg grain/raw data (one CSV per metric and set; not loaded reading by reading)" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/source/GrainSummary> a :Source ;
+    rdfs:label "Dataset file [FR] Grain morphology.xlsx (mean, standard deviation, median per set)" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/source/MechanicalTable> a :Source ;
+    rdfs:label "Dataset file _FR__Mechanical_property_table.xlsx" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/source/PoreFiles> a :Source ;
+    rdfs:label "Dataset folder Defect_pore_morphology (60 CSV files, one per processing parameter set)" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/source/RoughnessTable> a :Source ;
+    rdfs:label "Dataset file _FR__Surface_roughness_table.xlsx" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/source/VickersTable> a :Source ;
+    rdfs:label "Dataset file _FR__Vickers_microhardness_table.xlsx" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/test-method/Archimedes> a :TestMethod ;
+    rdfs:label "Archimedes weighing" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/test-method/EBSD> a :TestMethod ;
+    rdfs:label "Electron backscatter diffraction" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/test-method/SEMCellScan> a :TestMethod ;
+    rdfs:label "SEM cell scan" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/test-method/SurfaceRoughness> a :TestMethod ;
+    rdfs:label "Surface roughness measurement" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/test-method/UniaxialTensile> a :TestMethod ;
+    rdfs:label "Uniaxial tensile test" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/test-method/VickersHardness> a :TestMethod ;
+    rdfs:label "Vickers hardness test" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/test-method/XrayTomography> a :TestMethod ;
+    rdfs:label "X-ray computed tomography (voxel size 10 um)" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/unit/GPa> a :Unit ;
+    rdfs:label "GPa" ;
+    skos:closeMatch unit:GigaPA .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/unit/HV> a :Unit ;
+    rdfs:label "HV (Vickers)" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/unit/J-per-mm> a :Unit ;
+    rdfs:label "J/mm" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/unit/J-per-mm3> a :Unit ;
+    rdfs:label "J/mm3" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/unit/MPa> a :Unit ;
+    rdfs:label "MPa" ;
+    skos:closeMatch unit:MegaPA .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/unit/W> a :Unit ;
+    rdfs:label "W" ;
+    skos:closeMatch unit:W .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/unit/W-m-per-s> a :Unit ;
+    rdfs:label "W*m/s" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/unit/W-per-sqrt-mm-per-s> a :Unit ;
+    rdfs:label "W/(mm/s)^0.5" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/unit/g> a :Unit ;
+    rdfs:label "g" ;
+    skos:closeMatch unit:GM .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/unit/g-per-cc> a :Unit ;
+    rdfs:label "g/cm3" .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/unit/mm> a :Unit ;
+    rdfs:label "mm" ;
+    skos:closeMatch unit:MilliM .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/unit/mm-per-s> a :Unit ;
+    rdfs:label "mm/s" ;
+    skos:closeMatch unit:MilliM-PER-SEC .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/unit/percent> a :Unit ;
+    rdfs:label "%" ;
+    skos:closeMatch unit:PERCENT .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/unit/um> a :Unit ;
+    rdfs:label "um" ;
+    skos:closeMatch unit:MicroM .
+
+<https://fuzsha.github.io/alsi10mg-psp-kg/data/unit/um2> a :Unit ;
+    rdfs:label "um2" .
+
